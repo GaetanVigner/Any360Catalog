@@ -2,15 +2,15 @@
 // Checks catalog.json the way Any360Launcher reads it (its Store module,
 // Catalog.Validate): run before every commit, `node tools/validate.mjs`.
 // No dependency: Node 18+.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, join } from 'node:path'
 
 export const PLACEHOLDERS = ['{game}', '{userData}', '{build}']
 export const OSES = ['windows', 'linux', 'macos']
 
-/** Every problem of a catalog, empty when it is valid. */
-export function validate(catalog) {
+/** Every problem of a catalog, empty when it is valid. root: the repository, to check that artwork files exist. */
+export function validate(catalog, root = null) {
   const errors = []
   if (catalog?.version !== 1) errors.push(`version ${catalog?.version}: the launcher reads version 1`)
   const ids = new Set()
@@ -34,6 +34,12 @@ export function validate(catalog) {
         if (!PLACEHOLDERS.includes(m[0])) errors.push(`${at}: unknown placeholder ${m[0]}`)
       }
     }
+    for (const kind of ['cover', 'hero']) {
+      const value = t[kind]
+      if (value == null) continue
+      if (!/^(https:\/\/|art\/)[^\s]*\.(jpg|jpeg|png|webp)$/i.test(value) || value.includes('..')) errors.push(`${at}: ${kind} must be art/<file>.jpg|png|webp or an https URL`)
+      else if (root && value.startsWith('art/') && !existsSync(join(root, value))) errors.push(`${at}: ${kind} ${value} is not in the repository`)
+    }
     for (const option of t.options ?? []) {
       if (!option.key || !option.argument?.includes('{value}')) errors.push(`${at}: option ${option.key} needs an argument with {value}`)
     }
@@ -43,7 +49,7 @@ export function validate(catalog) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const file = process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'catalog.json')
-  const errors = validate(JSON.parse(readFileSync(file, 'utf8')))
+  const errors = validate(JSON.parse(readFileSync(file, 'utf8')), dirname(file))
   for (const e of errors) console.error(`error: ${e}`)
   console.log(errors.length ? `${errors.length} problem(s)` : 'catalog.json is valid')
   process.exit(errors.length ? 1 : 0)

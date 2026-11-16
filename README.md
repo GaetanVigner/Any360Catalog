@@ -13,8 +13,9 @@ from it takes two steps:
    `excluded` ones, reads the game's name, icon and achievements from the XEX, and the game
    is in the library.
 
-Nothing of any game is here or in the releases: no files, no artwork, no text. A port
-runs only with the player's own copy.
+No game file is here or in the releases. A port runs only with the player's own copy.
+The covers and banners under `art/` are the games' box art (their publishers'), shown by
+the launcher's store.
 
 ## An entry
 
@@ -30,6 +31,7 @@ runs only with the player's own copy.
 | `arguments` | passed to it; `{game}` the disc files, `{userData}` its saves and settings, `{build}` the archive's folder |
 | `options` | launcher options the port understands (`fpsLimit` → `--crackdown_frame_rate={value}`) |
 | `saves` | the save folder for the launcher's snapshots and sync, or `null` |
+| `cover`, `hero` | the store's and library's artwork: `art/<id>/cover.jpg` (600×900) and `art/<id>/hero.jpg` (1920×620) in this repository — made by Any360's `tools/title_art.py` — or https URLs |
 
 ## Adding a port, publishing a build
 

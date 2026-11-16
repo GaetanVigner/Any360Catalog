@@ -2,6 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { validate } from './validate.mjs'
 
 const good = () => ({
@@ -16,8 +17,21 @@ const good = () => ({
   }],
 })
 
-test('the published catalog is valid', () => {
-  assert.deepEqual(validate(JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'))), [])
+test('the published catalog is valid, its artwork present', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  assert.deepEqual(validate(JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8')), root), [])
+})
+
+test('artwork is a repository image or an https URL', () => {
+  for (const [cover, ok] of [['art/demo/cover.jpg', true], ['https://x.example/c.png', true], ['http://x/c.png', false],
+    ['art/../secret.jpg', false], ['art/demo/cover.gif', false], ['cover.jpg', false]]) {
+    const c = good()
+    c.titles[0].cover = cover
+    assert.equal(validate(c).length === 0, ok, cover)
+  }
+  const missing = good()
+  missing.titles[0].hero = 'art/nope/hero.jpg'
+  assert.ok(validate(missing, fileURLToPath(new URL('..', import.meta.url))).some(e => e.includes('not in the repository')))
 })
 
 test('a good entry passes', () => assert.deepEqual(validate(good()), []))
