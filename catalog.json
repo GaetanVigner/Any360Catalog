@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "titles": [
+    {
+      "id": "crackdown",
+      "title": "Crackdown",
+      "titleId": "4D5307DC",
+      "repo": "GaetanVigner/CrackdownRewrite",
+      "description": "Pacific City, the Agency and its Peacekeepers: the 2007 open-world game, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "7AAA7A8920D1C3C737E58CF583DEBAFE6013BE0A96BEC3EC136E5DE7E3377E5A",
+        "xexSize": 14270464,
+        "excluded": ["$SystemUpdate/"]
+      },
+      "assets": [{ "os": "windows", "name": "CrackdownRewrite-*-windows-x64.zip" }],
+      "executable": [{ "os": "windows", "path": "crackdown.exe" }],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}",
+        "--crackdown_skip_launcher=true",
+        "--crackdown_skip_intro=true",
+        "--any360_gpu=true",
+        "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
+      ],
+      "options": [{ "key": "fpsLimit", "argument": "--crackdown_frame_rate={value}" }],
+      "saves": null
+    },
+    {
+      "id": "simpsons",
+      "title": "The Simpsons Game",
+      "titleId": "45410809",
+      "repo": "GaetanVigner/TheSimpsonsGameRewrite",
+      "description": "Springfield's family finds out it lives in a video game: the 2007 game, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "71D99DAD06BE1B512FC3058123B84FDAD71339205A7E9249058AC5E34A82A231",
+        "xexSize": 14200832,
+        "excluded": ["$SystemUpdate/"]
+      },
+      "assets": [{ "os": "windows", "name": "TheSimpsonsGameRewrite-*-windows-x64.zip" }],
+      "executable": [{ "os": "windows", "path": "simpsons.exe" }],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}",
+        "--any360_gpu=true",
+        "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
+      ],
+      "options": null,
+      "saves": null
+    },
+    {
+      "id": "tdu",
+      "title": "Test Drive Unlimited",
+      "titleId": "494707D4",
+      "repo": "GaetanVigner/TDURewrite",
+      "description": "Oahu's roads, cars and bikes: the 2006 open-world racing game, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "AAA699A9764F5EFBE255CE85C98D640DC55015AA94580D438BE03091EFDCDB2C",
+        "xexSize": 12566528,
+        "excluded": ["$SystemUpdate/"]
+      },
+      "assets": [{ "os": "windows", "name": "TDURewrite-*-windows-x64.zip" }],
+      "executable": [{ "os": "windows", "path": "tdu.exe" }],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}",
+        "--any360_gpu=true",
+        "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
+      ],
+      "options": null,
+      "saves": null
+    },
+    {
+      "id": "codbo",
+      "title": "Call of Duty: Black Ops",
+      "titleId": "41560855",
+      "repo": "GaetanVigner/CoDBoRewrite",
+      "description": "The 2010 campaign, recompiled and running on Any360 (single player).",
+      "disc": {
+        "xexSha256": "6027BD4FA4EDC750FC60F544EF51FECA766290F8A2785E91EBDDA6368F281851",
+        "xexSize": 8245248,
+        "excluded": ["$SystemUpdate/"]
+      },
+      "assets": [{ "os": "windows", "name": "CoDBoRewrite-*-windows-x64.zip" }],
+      "executable": [{ "os": "windows", "path": "codbo.exe" }],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}",
+        "--any360_gpu=true",
+        "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
+      ],
+      "options": null,
+      "saves": null
+    }
+  ]
+}
