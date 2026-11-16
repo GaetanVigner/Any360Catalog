@@ -47,3 +47,20 @@ gh release create v2026.11.16 dist/CrackdownRewrite-v2026.11.16-windows-x64.zip 
 
 `dist/` is not committed. A port's own CI can produce the same archive; the name must
 match the entry's `assets` pattern.
+
+### The standalone archive (the port with its own launcher)
+
+Each release also carries `<RepoName>-<tag>-windows-x64-standalone.zip`: Any360 Launcher's
+Standalone edition reduced to that one game. Unpack anywhere, start `<Title>.exe`,
+"Activer avec le disque…", Jouer. The manifest is made from this catalog's entry (disc
+check, arguments, options), the art from `art/<id>/`, the port from the release archive.
+
+```bash
+# Any360Launcher: dotnet publish app/editions/Standalone -c Release -r win-x64 -o app/publish/Standalone
+#                 + cargo build of its shell (app/run-edition.ps1 -Edition Standalone does both)
+python tools/package_standalone.py crackdown v2026.11.16 --launcher <Any360Launcher>/app/publish/Standalone
+gh release upload v2026.11.16 dist/CrackdownRewrite-v2026.11.16-windows-x64-standalone.zip -R GaetanVigner/CrackdownRewrite
+python -m unittest discover -s tools -p "test_*.py"
+```
+
+Its name ends in `-standalone.zip` so the store's pattern never picks it.
