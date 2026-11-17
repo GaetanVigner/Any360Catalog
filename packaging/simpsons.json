@@ -1,1 +1,1 @@
-{ "files": ["simpsons.exe", "rexruntimerd.dll", "TracyClientrd.dll", "simpsons.toml"] }
+{ "files": ["simpsons.exe", "rexruntimerd.dll", "TracyClientrd.dll", "simpsons.toml"], "linux": ["simpsons", "librexruntimerd.so", "libTracyClientrd.so", "libSPIRV-Tools-sharedrd.so"] }

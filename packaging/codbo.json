@@ -1,1 +1,1 @@
-{ "files": ["codbo.exe", "rexruntime.dll", "rexgpu-xenos.dll"] }
+{ "files": ["codbo.exe", "rexruntime.dll", "rexgpu-xenos.dll"], "linux": ["codbo", "librexruntime.so", "librexgpu-xenos.so"] }

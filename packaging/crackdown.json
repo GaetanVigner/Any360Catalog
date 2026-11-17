@@ -1,1 +1,1 @@
-{ "files": ["crackdown.exe", "rexruntime.dll", "rexgpu-xenos.dll", "crackdown.toml", "glyphs/", "assets/"] }
+{ "files": ["crackdown.exe", "rexruntime.dll", "rexgpu-xenos.dll", "crackdown.toml", "glyphs/", "assets/"], "linux": ["crackdown", "librexruntime.so", "librexgpu-xenos.so", "crackdown.toml", "glyphs/", "assets/"] }

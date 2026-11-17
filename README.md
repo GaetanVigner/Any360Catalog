@@ -64,3 +64,19 @@ python -m unittest discover -s tools -p "test_*.py"
 ```
 
 Its name ends in `-standalone.zip` so the store's pattern never picks it.
+
+### Linux
+
+The same four archives exist for Linux (`-linux-x64.zip`, `-linux-x64-standalone.zip`): built on Ubuntu 20.04
+(glibc 2.31, clang-20) against Any360 main, packaged where they were built so the archives keep Unix permissions.
+`<exe>.sh` (the catalog's Linux executable) starts the port with the GCC 13 C++ runtime in `lib/` only when the
+system's own is older. Needs a Vulkan 1.3 driver and an X11 or Wayland desktop; the Linux launcher needs WebKitGTK
+4.1 (Ubuntu 22.04 or newer, SteamOS 3). Experimental: the ports start and run on WSL, but their frames have not been
+looked at on a real Linux GPU yet.
+
+```bash
+# in the Linux build machine, beside the builds (packaging/<id>.json "linux" lists the files)
+python3 tools/package_build.py tdu <build folder> v2026.11.16 --os linux --cxx-runtime <folder with libstdc++.so.6, libgcc_s.so.1>
+python3 tools/package_standalone.py tdu v2026.11.16 --os linux --launcher <Any360Launcher>/app/publish/Standalone-linux
+```
+

@@ -36,7 +36,7 @@ class PackageStandaloneTests(unittest.TestCase):
         launcher = self.dir / 'launcher'
         (launcher / 'wwwroot').mkdir(parents=True)
         (launcher / 'wwwroot' / 'index.html').write_text('<html>')
-        (launcher / ps.LAUNCHER_EXE).write_bytes(b'MZ')
+        (launcher / ps.LAUNCHER['windows'][0]).write_bytes(b'MZ')
         (launcher / 'Any360Launcher.Standalone.dll').write_bytes(b'MZ')
         (launcher / 'Window.json').write_text(json.dumps({'title': 'Any360 Launcher', 'width': 1280}))
         (launcher / 'games').mkdir()
@@ -77,6 +77,33 @@ class PackageStandaloneTests(unittest.TestCase):
         self.assertEqual({'xexSha256': 'A' * 64, 'xexSize': 3, 'excluded': ['$SystemUpdate/'], 'folder': 'game'}, m['disc'])
         self.assertEqual(('user_data', 'user_data/saves', 'v1'), (m['userData'], m['saves'], m['version']))
         self.assertEqual(('art/cover.jpg', 'art/hero.jpg'), (m['cover'], m['hero']))
+
+    def test_linux_archive_keeps_permissions_with_the_linux_launcher_and_port(self):
+        self.title['assets'].append({'os': 'linux', 'name': 'DemoRewrite-*-linux-x64.zip'})
+        self.title['executable'].append({'os': 'linux', 'path': 'demo.sh'})
+        self.catalog.write_text(json.dumps({'version': 1, 'titles': [self.title]}))
+        shell, library = ps.LAUNCHER['linux']
+        (self.launcher / shell).write_bytes(b'ELF')
+        (self.launcher / library).write_bytes(b'ELF')
+        with zipfile.ZipFile(self.out / 'DemoRewrite-v1-linux-x64.zip', 'w') as zf:
+            zf.writestr(ps.unix_entry('DemoRewrite-v1/demo.sh', True), b'#!/bin/sh')
+            zf.writestr(ps.unix_entry('DemoRewrite-v1/demo', True), b'ELF')
+            zf.writestr(ps.unix_entry('DemoRewrite-v1/glyphs/a.png', False), b'p')
+        self.assertEqual(0, self.run_tool('--os', 'linux'))
+        with zipfile.ZipFile(self.out / 'DemoRewrite-v1-linux-x64-standalone.zip') as zf:
+            mode = {i.filename.split('/', 1)[1]: (i.external_attr >> 16) & 0o777 for i in zf.infolist()}
+            m = json.loads(zf.read('DemoRewrite-v1/games/demo/any360.game.json'))
+        self.assertEqual(0o755, mode['Demo The Game'])
+        self.assertEqual(0o755, mode['Any360Launcher.Standalone.so'])
+        self.assertEqual((0o755, 0o755, 0o644), (mode['games/demo/build/demo.sh'], mode['games/demo/build/demo'],
+                                                 mode['games/demo/build/glyphs/a.png']))
+        self.assertNotIn('Demo The Game.exe', mode)
+        self.assertEqual({'linux': 'build/demo.sh'}, m['executable'])
+
+    def test_a_system_without_a_build_in_the_catalog_is_refused(self):
+        with self.assertRaises(SystemExit) as error:
+            self.run_tool('--os', 'linux', '--build', str(self.out / 'DemoRewrite-v1-windows-x64.zip'))
+        self.assertIn('no linux build', str(error.exception))
 
     def test_a_name_the_store_would_download_is_refused(self):
         self.title['assets'][0]['name'] = 'DemoRewrite-*.zip'

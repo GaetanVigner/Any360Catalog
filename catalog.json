@@ -18,12 +18,20 @@
         {
           "os": "windows",
           "name": "CrackdownRewrite-*-windows-x64.zip"
+        },
+        {
+          "os": "linux",
+          "name": "CrackdownRewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
         {
           "os": "windows",
           "path": "crackdown.exe"
+        },
+        {
+          "os": "linux",
+          "path": "crackdown.sh"
         }
       ],
       "arguments": [
@@ -61,12 +69,20 @@
         {
           "os": "windows",
           "name": "TheSimpsonsGameRewrite-*-windows-x64.zip"
+        },
+        {
+          "os": "linux",
+          "name": "TheSimpsonsGameRewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
         {
           "os": "windows",
           "path": "simpsons.exe"
+        },
+        {
+          "os": "linux",
+          "path": "simpsons.sh"
         }
       ],
       "arguments": [
@@ -97,12 +113,20 @@
         {
           "os": "windows",
           "name": "TDURewrite-*-windows-x64.zip"
+        },
+        {
+          "os": "linux",
+          "name": "TDURewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
         {
           "os": "windows",
           "path": "tdu.exe"
+        },
+        {
+          "os": "linux",
+          "path": "tdu.sh"
         }
       ],
       "arguments": [
@@ -133,12 +157,20 @@
         {
           "os": "windows",
           "name": "CoDBoRewrite-*-windows-x64.zip"
+        },
+        {
+          "os": "linux",
+          "name": "CoDBoRewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
         {
           "os": "windows",
           "path": "codbo.exe"
+        },
+        {
+          "os": "linux",
+          "path": "codbo.sh"
         }
       ],
       "arguments": [

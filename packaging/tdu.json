@@ -1,1 +1,1 @@
-{ "files": ["tdu.exe", "rexruntime.dll", "rexgpu-xenos.dll"] }
+{ "files": ["tdu.exe", "rexruntime.dll", "rexgpu-xenos.dll"], "linux": ["tdu", "librexruntime.so", "librexgpu-xenos.so"] }
