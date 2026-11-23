@@ -183,6 +183,40 @@
       "saves": null,
       "cover": "art/codbo/cover.jpg",
       "hero": "art/codbo/hero.jpg"
+    },
+    {
+      "id": "mirrorsedge",
+      "title": "Mirror's Edge",
+      "titleId": "45410850",
+      "repo": "GaetanVigner/MirrorsEdgeRewrite",
+      "description": "Faith and the rooftops of the City: the 2008 first-person runner, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "A4E0B77ED2FEF3635E77211AA288EA32BB1AA7AB4A1A8EF378E4A36100C798D6",
+        "xexSize": 17707008,
+        "excluded": [
+          "$SystemUpdate/"
+        ]
+      },
+      "assets": [
+        {
+          "os": "windows",
+          "name": "MirrorsEdgeRewrite-*-windows-x64.zip"
+        }
+      ],
+      "executable": [
+        {
+          "os": "windows",
+          "path": "mirrorsedge.exe"
+        }
+      ],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}"
+      ],
+      "options": null,
+      "saves": null,
+      "cover": "art/mirrorsedge/cover.jpg",
+      "hero": "art/mirrorsedge/hero.jpg"
     }
   ]
 }
