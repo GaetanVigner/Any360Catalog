@@ -217,6 +217,40 @@
       "saves": null,
       "cover": "art/mirrorsedge/cover.jpg",
       "hero": "art/mirrorsedge/hero.jpg"
+    },
+    {
+      "id": "splitsecond",
+      "title": "Split/Second",
+      "titleId": "425607E7",
+      "repo": "GaetanVigner/SplitSecondRewrite",
+      "description": "A reality TV show where the track blows up on cue: Black Rock's 2010 arcade racer, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "B9A07B10D502A0CFAA1B3DC444840CBADFD401156167D7F3154B6D2290157B83",
+        "xexSize": 233472,
+        "excluded": [
+          "$SystemUpdate/"
+        ]
+      },
+      "assets": [
+        {
+          "os": "windows",
+          "name": "SplitSecondRewrite-*-windows-x64.zip"
+        }
+      ],
+      "executable": [
+        {
+          "os": "windows",
+          "path": "splitsecond.exe"
+        }
+      ],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}"
+      ],
+      "options": null,
+      "saves": null,
+      "cover": "art/splitsecond/cover.jpg",
+      "hero": "art/splitsecond/hero.jpg"
     }
   ]
 }
