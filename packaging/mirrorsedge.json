@@ -1,1 +1,1 @@
-{ "files": ["mirrorsedge.exe", "rexruntime.dll", "rexgpu-xenos.dll", "glyphs/"] }
+{ "files": ["mirrorsedge.exe", "rexruntime.dll", "rexgpu-xenos.dll", "glyphs/"], "linux": ["mirrorsedge", "librexruntime.so", "librexgpu-xenos.so", "glyphs/"] }
