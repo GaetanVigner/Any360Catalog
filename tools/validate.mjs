@@ -40,6 +40,18 @@ export function validate(catalog, root = null) {
       if (!/^(https:\/\/|art\/)[^\s]*\.(jpg|jpeg|png|webp)$/i.test(value) || value.includes('..')) errors.push(`${at}: ${kind} must be art/<file>.jpg|png|webp or an https URL`)
       else if (root && value.startsWith('art/') && !existsSync(join(root, value))) errors.push(`${at}: ${kind} ${value} is not in the repository`)
     }
+    // Known add-on packs (Marketplace content) for the launcher's Content module: the package's content ID (the
+    // SHA-1 of its header, 40 upper-case hex digits), its name, and whether it needs a title update the port does
+    // not run (the launcher then refuses it).
+    if (t.dlc != null && !Array.isArray(t.dlc)) errors.push(`${at}: dlc must be a list`)
+    const contentIds = new Set()
+    for (const pack of Array.isArray(t.dlc) ? t.dlc : []) {
+      if (!/^[0-9A-F]{40}$/.test(pack?.contentId ?? '')) errors.push(`${at}: dlc contentId must be 40 upper-case hex digits`)
+      else if (contentIds.has(pack.contentId)) errors.push(`${at}: dlc ${pack.contentId} listed twice`)
+      else contentIds.add(pack.contentId)
+      if (!pack?.name?.trim()) errors.push(`${at}: dlc ${pack?.contentId} has no name`)
+      if (pack?.requiresTitleUpdate != null && typeof pack.requiresTitleUpdate !== 'boolean') errors.push(`${at}: dlc requiresTitleUpdate must be true or false`)
+    }
     for (const option of t.options ?? []) {
       if (!option.key || !option.argument?.includes('{value}')) errors.push(`${at}: option ${option.key} needs an argument with {value}`)
     }

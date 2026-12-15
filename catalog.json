@@ -50,7 +50,11 @@
       ],
       "saves": null,
       "cover": "art/crackdown/cover.jpg",
-      "hero": "art/crackdown/hero.jpg"
+      "hero": "art/crackdown/hero.jpg",
+      "dlc": [
+        { "contentId": "E4DDBC100F97B6954B84E82ED807E79B5A4314C0", "name": "Four-Play Pack" },
+        { "contentId": "AA10729E62721B4EAF674486684E31CD9B94AC4F", "name": "Free-For-All Pack", "requiresTitleUpdate": true }
+      ]
     },
     {
       "id": "simpsons",

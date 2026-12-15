@@ -31,6 +31,7 @@ the launcher's store.
 | `arguments` | passed to it; `{game}` the disc files, `{userData}` its saves and settings, `{build}` the archive's folder |
 | `options` | launcher options the port understands (`fpsLimit` → `--crackdown_frame_rate={value}`) |
 | `saves` | the save folder for the launcher's snapshots and sync, or `null` |
+| `dlc` | optional: the title's known add-on packs (Marketplace content) for the launcher's Content page: `contentId` (the package's content ID, 40 upper-case hex digits, also its file name on the console), `name`, and `requiresTitleUpdate: true` for a pack that only works on a title update the port does not run (the launcher refuses it). Any other Marketplace package of the title can still be added |
 | `cover`, `hero` | the store's and library's artwork: `art/<id>/cover.jpg` (600×900) and `art/<id>/hero.jpg` (1920×620) in this repository — made by Any360's `tools/title_art.py` — or https URLs |
 
 ## Adding a port, publishing a build

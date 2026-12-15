@@ -121,6 +121,11 @@ class PackageStandaloneTests(unittest.TestCase):
             ps.main(['nope', 'v1', '--launcher', str(self.launcher), '--catalog', str(self.catalog)])
         self.assertIn('not in the catalog', str(error.exception))
 
+    def test_known_add_on_packs_reach_the_manifest(self):
+        self.assertNotIn('dlc', ps.manifest(self.title, 'v1'))
+        self.title['dlc'] = [{'contentId': 'E' * 40, 'name': 'Pack', 'requiresTitleUpdate': True}]
+        self.assertEqual(self.title['dlc'], ps.manifest(self.title, 'v1')['dlc'])
+
     def test_file_names_and_placeholders(self):
         self.assertEqual('Call of Duty Black Ops', ps.file_name('Call of Duty: Black Ops'))
         self.assertEqual('game/x', ps.relative_to_bundle('{game}/x'))

@@ -54,3 +54,19 @@ test('every problem is reported', () => {
     assert.ok(errors.includes(expected), `missing: ${expected}\n${errors}`)
   }
 })
+
+test('known add-on packs: content ID, name, title update flag', () => {
+  const ok = good()
+  ok.titles[0].dlc = [{ contentId: 'E'.repeat(40), name: 'Pack' }, { contentId: 'A'.repeat(40), name: 'Other', requiresTitleUpdate: true }]
+  assert.deepEqual(validate(ok), [])
+  const bad = good()
+  bad.titles[0].dlc = [{ contentId: 'e4dd', name: 'Pack' }, { contentId: 'E'.repeat(40), name: ' ' },
+    { contentId: 'E'.repeat(40), name: 'Again', requiresTitleUpdate: 'yes' }]
+  const errors = validate(bad).join('\n')
+  for (const expected of ['40 upper-case hex', 'has no name', 'listed twice', 'true or false']) {
+    assert.ok(errors.includes(expected), `missing: ${expected}\n${errors}`)
+  }
+  const notList = good()
+  notList.titles[0].dlc = { contentId: 'E'.repeat(40) }
+  assert.ok(validate(notList).some(e => e.includes('dlc must be a list')))
+})

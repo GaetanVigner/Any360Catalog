@@ -95,6 +95,8 @@ def manifest(title: dict, tag: str, os: str = 'windows') -> dict:
     }
     if title.get('saves'):
         result['saves'] = relative_to_bundle(title['saves'])
+    if title.get('dlc'):
+        result['dlc'] = title['dlc']  # the known add-on packs, for the launcher's Content module
     return {k: v for k, v in result.items() if v is not None}
 
 
