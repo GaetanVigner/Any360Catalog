@@ -201,20 +201,12 @@
         {
           "os": "windows",
           "name": "MirrorsEdgeRewrite-*-windows-x64.zip"
-        },
-        {
-          "os": "linux",
-          "name": "MirrorsEdgeRewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
         {
           "os": "windows",
           "path": "mirrorsedge.exe"
-        },
-        {
-          "os": "linux",
-          "path": "mirrorsedge.sh"
         }
       ],
       "arguments": [
