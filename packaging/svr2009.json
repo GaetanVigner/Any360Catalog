@@ -1,0 +1,1 @@
+{ "files": ["svr2009.exe", "rexruntime.dll", "rexgpu-xenos.dll"], "linux": ["svr2009", "librexruntime.so", "librexgpu-xenos.so"] }

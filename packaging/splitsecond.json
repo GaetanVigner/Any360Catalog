@@ -1,1 +1,1 @@
-{ "files": ["splitsecond.exe", "splitsecond_skipper.dll", "splitsecond_splitsecond1.dll", "rexruntime.dll", "rexgpu-xenos.dll"] }
+{ "files": ["splitsecond.exe", "splitsecond_skipper.dll", "splitsecond_splitsecond1.dll", "rexruntime.dll", "rexgpu-xenos.dll"], "linux": ["splitsecond", "libsplitsecond_skipper.so", "libsplitsecond_splitsecond1.so", "librexruntime.so", "librexgpu-xenos.so"] }

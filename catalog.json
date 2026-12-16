@@ -255,6 +255,47 @@
       "saves": null,
       "cover": "art/splitsecond/cover.jpg",
       "hero": "art/splitsecond/hero.jpg"
+    },
+    {
+      "id": "svr2009",
+      "title": "WWE SmackDown vs. Raw 2009",
+      "titleId": "54510826",
+      "repo": "GaetanVigner/SvR2009Rewrite",
+      "description": "Entrances, ropes and finishers: Yuke's 2008 wrestling game, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "23496FBDEC97C8BA2E85252C1FBEB812C445DF0D3186D0BD862ABD8845103FF3",
+        "xexSize": 8466432,
+        "excluded": [
+          "$SystemUpdate/"
+        ]
+      },
+      "assets": [
+        {
+          "os": "windows",
+          "name": "SvR2009Rewrite-*-windows-x64.zip"
+        }
+      ],
+      "executable": [
+        {
+          "os": "windows",
+          "path": "svr2009.exe"
+        },
+        {
+          "os": "linux",
+          "path": "svr2009.sh"
+        }
+      ],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}",
+        "--any360_gpu=true",
+        "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
+      ],
+      "options": null,
+      "saves": null,
+      "cover": "art/svr2009/cover.jpg",
+      "hero": null,
+      "dlc": null
     }
   ]
 }
