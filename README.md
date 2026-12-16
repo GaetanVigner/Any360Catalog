@@ -32,6 +32,7 @@ the launcher's store.
 | `options` | launcher options the port understands (`fpsLimit` → `--crackdown_frame_rate={value}`) |
 | `saves` | the save folder for the launcher's snapshots and sync, or `null` |
 | `dlc` | optional: the title's known add-on packs (Marketplace content) for the launcher's Content page: `contentId` (the package's content ID, 40 upper-case hex digits, also its file name on the console), `name`, and `requiresTitleUpdate: true` for a pack that only works on a title update the port does not run (the launcher refuses it). Any other Marketplace package of the title can still be added |
+| `features` | optional: the launcher features the title's **current release** supports, so the launcher offers and passes an option only to games whose build has it (greyed out, "not available for this game yet", otherwise). Each needs a minimum Any360 version: `fpsOverlay` (frame counter) 0.1.568, `fsr` (FSR 1 upscaling) 0.1.797, `gameLanguage` (the console's language) 0.1.854, `content` (add-on packs from the Content page) 0.1.855. Update the list with each release; absent means every feature |
 | `cover`, `hero` | the store's and library's artwork: `art/<id>/cover.jpg` (600×900) and `art/<id>/hero.jpg` (1920×620) in this repository — made by Any360's `tools/title_art.py` — or https URLs |
 
 ## Adding a port, publishing a build

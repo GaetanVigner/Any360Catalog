@@ -6,6 +6,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, join } from 'node:path'
 
+// Launcher features a release may support, with the Any360 version each needs:
+// fpsOverlay 0.1.568, fsr 0.1.797, gameLanguage 0.1.854, content (add-on packs) 0.1.855.
+export const FEATURES = ['fpsOverlay', 'fsr', 'gameLanguage', 'content']
+
 export const PLACEHOLDERS = ['{game}', '{userData}', '{build}']
 export const OSES = ['windows', 'linux', 'macos']
 
@@ -51,6 +55,17 @@ export function validate(catalog, root = null) {
       else contentIds.add(pack.contentId)
       if (!pack?.name?.trim()) errors.push(`${at}: dlc ${pack?.contentId} has no name`)
       if (pack?.requiresTitleUpdate != null && typeof pack.requiresTitleUpdate !== 'boolean') errors.push(`${at}: dlc requiresTitleUpdate must be true or false`)
+    }
+    // The launcher features the title's current release supports (they depend on the Any360 version it was built
+    // with): the launcher offers and passes only these. Absent: every feature (a catalog written before the field).
+    if (t.features != null) {
+      if (!Array.isArray(t.features)) errors.push(`${at}: features must be a list`)
+      else {
+        for (const feature of t.features) {
+          if (!FEATURES.includes(feature)) errors.push(`${at}: unknown feature '${feature}' (known: ${FEATURES.join(', ')})`)
+        }
+        if (new Set(t.features).size !== t.features.length) errors.push(`${at}: a feature is listed twice`)
+      }
     }
     for (const option of t.options ?? []) {
       if (!option.key || !option.argument?.includes('{value}')) errors.push(`${at}: option ${option.key} needs an argument with {value}`)

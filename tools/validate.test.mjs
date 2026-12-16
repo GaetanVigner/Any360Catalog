@@ -55,6 +55,20 @@ test('every problem is reported', () => {
   }
 })
 
+test('features: a list of known launcher features, each once', () => {
+  const ok = good()
+  ok.titles[0].features = ['fpsOverlay', 'fsr']
+  assert.deepEqual(validate(ok), [])
+  const bad = good()
+  bad.titles[0].features = ['fsr', 'fsr', 'raytracing']
+  const errors = validate(bad).join('\n')
+  assert.ok(errors.includes("unknown feature 'raytracing'"), errors)
+  assert.ok(errors.includes('listed twice'), errors)
+  const notList = good()
+  notList.titles[0].features = 'fsr'
+  assert.ok(validate(notList).some(e => e.includes('features must be a list')))
+})
+
 test('known add-on packs: content ID, name, title update flag', () => {
   const ok = good()
   ok.titles[0].dlc = [{ contentId: 'E'.repeat(40), name: 'Pack' }, { contentId: 'A'.repeat(40), name: 'Other', requiresTitleUpdate: true }]

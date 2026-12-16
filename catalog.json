@@ -5,6 +5,7 @@
       "id": "crackdown",
       "title": "Crackdown",
       "titleId": "4D5307DC",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/CrackdownRewrite",
       "description": "Pacific City, the Agency and its Peacekeepers: the 2007 open-world game, recompiled and running on Any360.",
       "disc": {
@@ -60,6 +61,7 @@
       "id": "simpsons",
       "title": "The Simpsons Game",
       "titleId": "45410809",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/TheSimpsonsGameRewrite",
       "description": "Springfield's family finds out it lives in a video game: the 2007 game, recompiled and running on Any360.",
       "disc": {
@@ -104,6 +106,7 @@
       "id": "tdu",
       "title": "Test Drive Unlimited",
       "titleId": "494707D4",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/TDURewrite",
       "description": "Oahu's roads, cars and bikes: the 2006 open-world racing game, recompiled and running on Any360.",
       "disc": {
@@ -148,6 +151,7 @@
       "id": "codbo",
       "title": "Call of Duty: Black Ops",
       "titleId": "41560855",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/CoDBoRewrite",
       "description": "The 2010 campaign, recompiled and running on Any360 (single player).",
       "disc": {
@@ -192,6 +196,7 @@
       "id": "mirrorsedge",
       "title": "Mirror's Edge",
       "titleId": "45410850",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/MirrorsEdgeRewrite",
       "description": "Faith and the rooftops of the City: the 2008 first-person runner, recompiled and running on Any360.",
       "disc": {
@@ -226,6 +231,7 @@
       "id": "splitsecond",
       "title": "Split/Second",
       "titleId": "425607E7",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/SplitSecondRewrite",
       "description": "A reality TV show where the track blows up on cue: Black Rock's 2010 arcade racer, recompiled and running on Any360.",
       "disc": {
@@ -260,6 +266,7 @@
       "id": "svr2009",
       "title": "WWE SmackDown vs. Raw 2009",
       "titleId": "54510826",
+      "features": ["fpsOverlay", "fsr"],
       "repo": "GaetanVigner/SvR2009Rewrite",
       "description": "Entrances, ropes and finishers: Yuke's 2008 wrestling game, recompiled and running on Any360.",
       "disc": {
