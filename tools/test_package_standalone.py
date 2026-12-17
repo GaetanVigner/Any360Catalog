@@ -51,9 +51,28 @@ class PackageStandaloneTests(unittest.TestCase):
         # The art lives next to the catalog: package from that folder.
         self.root = ps.ROOT
         ps.ROOT = self.dir
+        # The icon step needs real executables and Windows (test_exe_icon.py): here it marks what it was given.
+        self.icon_calls = []
+        self.with_icon_of = ps.exe_icon.with_icon_of
+        ps.exe_icon.with_icon_of = lambda game, launcher: self.icon_calls.append((game, launcher)) or launcher + b'+icon'
 
     def tearDown(self):
         ps.ROOT = self.root
+        ps.exe_icon.with_icon_of = self.with_icon_of
+
+    def test_the_windows_launcher_takes_the_game_exe_icon(self):
+        self.assertEqual(0, self.run_tool())
+        self.assertEqual(self.icon_calls, [(b'MZ', b'MZ')])  # the port's demo.exe onto the launcher
+        with zipfile.ZipFile(self.out / 'DemoRewrite-v1-windows-x64-standalone.zip') as zf:
+            self.assertEqual(zf.read('DemoRewrite-v1/Demo The Game.exe'), b'MZ+icon')
+
+    def test_a_game_exe_without_icon_is_refused(self):
+        def no_icon(game, launcher):
+            raise ValueError('no icon')
+        ps.exe_icon.with_icon_of = no_icon
+        with self.assertRaises(SystemExit) as raised:
+            self.run_tool()
+        self.assertIn('has no icon', str(raised.exception))
 
     def run_tool(self, *extra: str) -> int:
         with contextlib.redirect_stdout(io.StringIO()):

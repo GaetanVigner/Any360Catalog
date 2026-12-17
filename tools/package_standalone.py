@@ -37,6 +37,9 @@ import sys
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import exe_icon  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 # The published Standalone edition per system: its shell and its NativeAOT library.
 LAUNCHER = {
@@ -155,8 +158,19 @@ def main(argv: list[str] | None = None) -> int:
     bundle = f'games/{args.id}'
     window = json.loads((args.launcher / 'Window.json').read_text(encoding='utf-8'))
     window['title'] = title['title']
+    port = build_entries(build)
+    port_exe = manifest(title, args.tag, args.os)['executable'][args.os][len('build/'):]
+    game_exe = next((data for n, data, _ in port if n == port_exe), None)
+    if game_exe is None:
+        raise SystemExit(f'{build.name} has no {port_exe}')
+    launcher = (args.launcher / shell).read_bytes()
+    if args.os == 'windows':  # the exe the player clicks shows the game's icon (docs/RELEASE.md in Any360)
+        try:
+            launcher = exe_icon.with_icon_of(game_exe, launcher)
+        except ValueError:
+            raise SystemExit(f'{port_exe} in {build.name} has no icon: build the port on an Any360 that embeds it')
     files: list[tuple[str, bytes, bool]] = [
-        (exe, (args.launcher / shell).read_bytes(), True),
+        (exe, launcher, True),
         (library, (args.launcher / library).read_bytes(), True),
         ('Window.json', json.dumps(window, indent=2).encode(), False),
     ]
@@ -169,10 +183,6 @@ def main(argv: list[str] | None = None) -> int:
         if art is None or not art.is_file():
             raise SystemExit(f'missing {kind} art for {args.id}')
         files.append((f'{bundle}/art/{kind}{art.suffix}', art.read_bytes(), False))
-    port = build_entries(build)
-    port_exe = game['executable'][args.os][len('build/'):]
-    if not any(n == port_exe for n, _, _ in port):
-        raise SystemExit(f'{build.name} has no {port_exe}')
     files += [(f'{bundle}/build/{n}', data, executable) for n, data, executable in port]
     files.append((f'{bundle}/build/.any360-release.json', json.dumps({'tag': args.tag, 'asset': build.name}).encode(), False))
     files.append(('README.txt', README.format(title=title['title'], tag=args.tag, repo=title['repo'], exe=exe, id=args.id).encode(), False))
