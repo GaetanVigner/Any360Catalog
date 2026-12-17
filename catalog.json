@@ -286,7 +286,7 @@
       "id": "svr2009",
       "title": "WWE SmackDown vs. Raw 2009",
       "titleId": "54510826",
-      "features": ["fpsOverlay", "fsr"],
+      "features": ["fpsOverlay", "fsr", "gameLanguage", "content"],
       "glyphs": false,
       "state": "beta",
       "repo": "GaetanVigner/SvR2009Rewrite",
@@ -302,6 +302,10 @@
         {
           "os": "windows",
           "name": "SvR2009Rewrite-*-windows-x64.zip"
+        },
+        {
+          "os": "linux",
+          "name": "SvR2009Rewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
@@ -323,7 +327,7 @@
       "options": null,
       "saves": null,
       "cover": "art/svr2009/cover.jpg",
-      "hero": null,
+      "hero": "art/svr2009/hero.jpg",
       "dlc": null
     }
   ]
