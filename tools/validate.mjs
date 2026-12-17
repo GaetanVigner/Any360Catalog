@@ -56,6 +56,9 @@ export function validate(catalog, root = null) {
       if (!pack?.name?.trim()) errors.push(`${at}: dlc ${pack?.contentId} has no name`)
       if (pack?.requiresTitleUpdate != null && typeof pack.requiresTitleUpdate !== 'boolean') errors.push(`${at}: dlc requiresTitleUpdate must be true or false`)
     }
+    // Release state the user picked and whether the port draws Any360's glyph sets (Any360 docs/RELEASE.md).
+    if (t.glyphs != null && typeof t.glyphs !== 'boolean') errors.push(`${at}: glyphs must be true or false`)
+    if (t.state != null && !['alpha', 'beta', 'release'].includes(t.state)) errors.push(`${at}: state must be alpha, beta or release`)
     // The launcher features the title's current release supports (they depend on the Any360 version it was built
     // with): the launcher offers and passes only these. Absent: every feature (a catalog written before the field).
     if (t.features != null) {
