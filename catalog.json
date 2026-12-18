@@ -249,9 +249,9 @@
       "id": "splitsecond",
       "title": "Split/Second",
       "titleId": "425607E7",
-      "features": ["fpsOverlay", "fsr"],
+      "features": ["fpsOverlay", "fsr", "gameLanguage", "content"],
       "glyphs": false,
-      "state": "alpha",
+      "state": "beta",
       "repo": "GaetanVigner/SplitSecondRewrite",
       "description": "A reality TV show where the track blows up on cue: Black Rock's 2010 arcade racer, recompiled and running on Any360.",
       "disc": {
@@ -265,12 +265,20 @@
         {
           "os": "windows",
           "name": "SplitSecondRewrite-*-windows-x64.zip"
+        },
+        {
+          "os": "linux",
+          "name": "SplitSecondRewrite-*-linux-x64.zip"
         }
       ],
       "executable": [
         {
           "os": "windows",
           "path": "splitsecond.exe"
+        },
+        {
+          "os": "linux",
+          "path": "splitsecond.sh"
         }
       ],
       "arguments": [
