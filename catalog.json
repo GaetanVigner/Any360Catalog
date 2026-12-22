@@ -255,7 +255,6 @@
         "--user_data_root={userData}"
       ],
       "options": [
-        { "key": "fpsLimit", "argument": "--mirrorsedge_frame_rate={value}" },
         { "key": "scale", "argument": "--any360_gpu_scale={value}" },
         { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
         { "key": "vsync", "argument": "--vsync={value}" }
