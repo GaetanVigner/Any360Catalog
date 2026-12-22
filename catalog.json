@@ -46,10 +46,10 @@
         "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
       ],
       "options": [
-        {
-          "key": "fpsLimit",
-          "argument": "--crackdown_frame_rate={value}"
-        }
+        { "key": "fpsLimit", "argument": "--crackdown_frame_rate={value}" },
+        { "key": "scale", "argument": "--resolution_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
       ],
       "saves": null,
       "cover": "art/crackdown/cover.jpg",
@@ -101,7 +101,12 @@
         "--any360_gpu=true",
         "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
       ],
-      "options": null,
+      "options": [
+        { "key": "fpsLimit", "argument": "--frame_rate={value}" },
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
+      ],
       "saves": null,
       "cover": "art/simpsons/cover.jpg",
       "hero": "art/simpsons/hero.jpg"
@@ -148,7 +153,11 @@
         "--any360_gpu=true",
         "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
       ],
-      "options": null,
+      "options": [
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
+      ],
       "saves": null,
       "cover": "art/tdu/cover.jpg",
       "hero": "art/tdu/hero.jpg"
@@ -195,7 +204,12 @@
         "--any360_gpu=true",
         "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
       ],
-      "options": null,
+      "options": [
+        { "key": "fpsLimit", "argument": "--codbo_max_fps={value}" },
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
+      ],
       "saves": null,
       "cover": "art/codbo/cover.jpg",
       "hero": "art/codbo/hero.jpg"
@@ -240,7 +254,12 @@
         "--game_data_root={game}",
         "--user_data_root={userData}"
       ],
-      "options": null,
+      "options": [
+        { "key": "fpsLimit", "argument": "--mirrorsedge_frame_rate={value}" },
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
+      ],
       "saves": null,
       "cover": "art/mirrorsedge/cover.jpg",
       "hero": "art/mirrorsedge/hero.jpg"
@@ -285,7 +304,11 @@
         "--game_data_root={game}",
         "--user_data_root={userData}"
       ],
-      "options": null,
+      "options": [
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
+      ],
       "saves": null,
       "cover": "art/splitsecond/cover.jpg",
       "hero": "art/splitsecond/hero.jpg"
@@ -332,7 +355,11 @@
         "--any360_gpu=true",
         "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
       ],
-      "options": null,
+      "options": [
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" },
+        { "key": "vsync", "argument": "--vsync={value}" }
+      ],
       "saves": null,
       "cover": "art/svr2009/cover.jpg",
       "hero": "art/svr2009/hero.jpg",
