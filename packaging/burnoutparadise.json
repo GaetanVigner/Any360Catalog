@@ -1,0 +1,1 @@
+{ "files": ["burnoutparadise.exe", "burnoutparadise_BURNOUTUPDATE.dll", "rexruntime.dll", "rexgpu-xenos.dll"], "linux": ["burnoutparadise", "libburnoutparadise_BURNOUTUPDATE.so", "librexruntime.so", "librexgpu-xenos.so"] }

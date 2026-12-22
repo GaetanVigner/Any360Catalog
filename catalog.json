@@ -363,6 +363,43 @@
       "cover": "art/svr2009/cover.jpg",
       "hero": "art/svr2009/hero.jpg",
       "dlc": null
+    },
+    {
+      "id": "burnoutparadise",
+      "title": "Burnout Paradise: The Ultimate Box",
+      "titleId": "45410806",
+      "features": ["fpsOverlay", "fsr", "gameLanguage", "content"],
+      "glyphs": false,
+      "state": "alpha",
+      "repo": "GaetanVigner/BurnoutParadiseRewrite",
+      "description": "Paradise City's open roads, Takedowns and stunt jumps: Criterion's 2008 racer, recompiled and running on Any360.",
+      "disc": {
+        "xexSha256": "E345AF70B3D5CD68F50DD5C22D11E2759139CB025622D3B9E9E85365515334A3",
+        "xexSize": 4530176,
+        "excluded": ["$SystemUpdate/"]
+      },
+      "assets": [
+        { "os": "windows", "name": "BurnoutParadiseRewrite-*-windows-x64.zip" },
+        { "os": "linux", "name": "BurnoutParadiseRewrite-*-linux-x64.zip" }
+      ],
+      "executable": [
+        { "os": "windows", "path": "burnoutparadise.exe" },
+        { "os": "linux", "path": "burnoutparadise.sh" }
+      ],
+      "arguments": [
+        "--game_data_root={game}",
+        "--user_data_root={userData}",
+        "--any360_gpu=true",
+        "--any360_sys_groups=stateless,files,objects,threads,memory,xam,input,audio"
+      ],
+      "options": [
+        { "key": "scale", "argument": "--any360_gpu_scale={value}" },
+        { "key": "msaa", "argument": "--any360_gpu_msaa={value}" }
+      ],
+      "saves": null,
+      "cover": "art/burnoutparadise/cover.jpg",
+      "hero": "art/burnoutparadise/hero.jpg",
+      "dlc": null
     }
   ]
 }
